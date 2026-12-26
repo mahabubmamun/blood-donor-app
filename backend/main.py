@@ -2,7 +2,9 @@ from fastapi import FastAPI
 from sqlalchemy import text
 
 from database import engine
+from models import Base
 
+Base.metadata.create_all(bind = engine)
 
 
 app = FastAPI()
